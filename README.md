@@ -1,19 +1,19 @@
-# Institutional Execution Gateway
+# Order Lifecycle State Machine & Market-Replay Risk Sandbox
 
+[![Execution Gateway CI](https://img.shields.io/badge/CI-passing-brightgreen.svg)](https://github.com/stefan931025-sys/Institutional-execution-gateway/actions)
 [![Python 3.10](https://img.shields.io/badge/Python-3.10-blue.svg)](https://www.python.org/)
-[![Docker Multi-Stage](https://img.shields.io/badge/Docker-Multi--Stage-2496ED.svg)](https://www.docker.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
 
-Simulated asynchronous order state machine and execution replay sandbox built in Python, featuring deterministic order lifecycle validation, historical tick/order-book replay, and multi-leg risk-hedging logic.
+A deterministic order-lifecycle state machine and historical market-replay risk sandbox in Python (`core/state_machine.py`, `tests/replay_harness.py`) for validating state transitions, slippage/risk rules, and runtime performance in research and simulation workflows.
 
 ---
 
 ## Architecture & Engineering Design
 
-* **Deterministic Order State Machine (`core/state_machine.py`):** Manages order lifecycle transitions (`New`, `Acknowledged`, `Partial Fill`, `Filled`, `Canceled`, `Rejected`) with strict idempotency and state-validation guards.
-* **Simulated Exchange & Market Replay (`src/exchange_simulator.py`, `tests/replay_harness.py`):** Replays historical tick/order-book sequences to test execution logic, slippage behavior, and multi-leg hedging triggers under simulated queue and latency assumptions.
-* **Internal Execution Profiling (`scripts/benchmark_latency.py`):** Measures internal Python async event-loop overhead across simulated order-routing paths.
-* **Containerized Environment (`Dockerfile`, `Multi-stage.Dockerfile`):** Reproducible sandbox runtime configured via `config.json`.
+* **Deterministic Order State Machine (`core/state_machine.py`):** Enforces valid order state transitions (`New`, `Acknowledged`, `Partial Fill`, `Filled`, `Canceled`, `Rejected`) with idempotency checks and transition guards.
+* **Market-Replay & Risk Simulation (`src/exchange_simulator.py`, `tests/replay_harness.py`):** Replays historical market sequences deterministically to evaluate fill/slippage assumptions, risk limits, and multi-leg hedging rules under controlled scenarios.
+* **Runtime & Latency Profiling (`scripts/benchmark_latency.py`):** Measures internal Python event-loop and processing overhead across simulation runs to identify bottlenecks.
+* **Containerized Environment (`Dockerfile`, `Multi-stage.Dockerfile`, `config.json`):** Provides reproducible local and multi-stage container builds configured via `config.json`.
 
 ---
 
@@ -21,15 +21,24 @@ Simulated asynchronous order state machine and execution replay sandbox built in
 
 ```text
 Institutional-execution-gateway/
-├── .github/workflows/      # Automated CI test suite (test.yml)
-├── core/                   # Order lifecycle & state machine logic (state_machine.py)
-├── scripts/                # Internal async execution profiling (benchmark_latency.py)
-├── src/                    # Execution routing & exchange simulator (exchange_simulator.py)
-├── tests/                  # Deterministic market replay harness (replay_harness.py)
-├── clean_artifacts.py      # Log & build artifact cleanup utility
-├── config.json             # Gateway & risk-limit configuration parameters
-├── Dockerfile              # Standard container build
-├── Multi-stage.Dockerfile  # Multi-stage container build
-├── main.py                 # Sandbox entry point
-├── repo_auditor.py         # Static code & repository governance audit
-└── requirements.txt        # Python dependencies
+├── .github/
+│   └── workflows/
+│       └── test.yml                  # GitHub Actions automated test workflow
+├── core/
+│   └── state_machine.py              # Order lifecycle & state-validation logic
+├── scripts/
+│   └── benchmark_latency.py          # Runtime & event-loop profiling script
+├── src/
+│   └── exchange_simulator.py         # Market-replay & risk simulation module
+├── tests/
+│   └── replay_harness.py             # Deterministic replay test harness
+├── .gitignore
+├── clean_artifacts.py                # Build & log artifact cleanup utility
+├── config.json                       # Simulation & risk-limit configuration
+├── Dockerfile                        # Standard container build
+├── LICENSE
+├── main.py                           # Sandbox entry point
+├── Multi-stage.Dockerfile            # Multi-stage container build
+├── README.md                         # Sandbox documentation
+├── repo_auditor.py                   # Static AST analysis governance tool
+└── requirements.txt                  # Python dependencies
