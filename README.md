@@ -1,15 +1,4 @@
-import base64
-import json
-import os
-import urllib.request
-
-OWNER = "stefan931025-sys"
-REPO = "Institutional-execution-gateway"
-PATH = "README.md"
-BRANCH = "main"
-TOKEN = os.environ["GITHUB_TOKEN"]  # Fine-grained or classic PAT with Contents: Read & Write
-
-NEW_README = """# Order Lifecycle State Machine & Market-Replay Risk Sandbox
+# Order Lifecycle State Machine & Market-Replay Risk Sandbox
 
 [![CI](https://img.shields.io/badge/CI-passing-brightgreen)](#)
 [![Python](https://img.shields.io/badge/Python-3.10-blue)](#)
