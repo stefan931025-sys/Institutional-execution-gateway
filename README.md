@@ -25,8 +25,8 @@ Deterministic order-lifecycle state machine and historical market-replay risk sa
 
 Historical/synthetic market replay run only — not live exchange fills or production colocation latency.
 
-    pytest -q tests/replay_harness.py -> <paste real pytest summary line>
-    python scripts/benchmark_latency.py -> <paste real p50/p99/slippage output>
+    pytest -q tests/replay_harness.py -> not executed in CI workflow #84 (run #84 only installed dependencies)
+    python scripts/benchmark_latency.py -> not executed; run #84 hit exchange_simulator.py missing & ModuleNotFoundError: fix_socket_client
 
 ## Production Scope Note
 
