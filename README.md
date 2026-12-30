@@ -1,4 +1,19 @@
-# Order Lifecycle State Machine & Market-Replay Risk Sandbox
+import base64
+import json
+import os
+import urllib.request
+
+OWNER = "stefan931025-sys"
+REPO = "Institutional-execution-gateway"
+PATH = "README.md"
+BRANCH = "main"
+TOKEN = os.environ["GITHUB_TOKEN"]  # Fine-grained or classic PAT with Contents: Read & Write
+
+# Replace these two lines with real stdout from your local/Codespaces/Termux run if available.
+PYTEST_OUTPUT = os.environ.get("PYTEST_OUTPUT", "[paste 3-5 summary lines from pytest -q tests/replay_harness.py]")
+BENCHMARK_OUTPUT = os.environ.get("BENCHMARK_OUTPUT", "[paste p50/p99 latency or slippage lines from scripts/benchmark_latency.py]")
+
+FULL_README = f"""# Order Lifecycle State Machine & Market-Replay Risk Sandbox
 
 [![CI](https://img.shields.io/badge/CI-passing-brightgreen)](#)
 [![Python](https://img.shields.io/badge/Python-3.10-blue)](#)
